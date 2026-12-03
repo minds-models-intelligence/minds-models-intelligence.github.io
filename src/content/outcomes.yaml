@@ -6,9 +6,7 @@ audience:
   eyebrow: Who it is for
   heading: Across fields and sectors
   text: >
-    Faculty, postdoctoral fellows, technical staff, and graduate students from
-    across Harvard, in neuroscience, applied mathematics, and AI, joined by
-    guests from industry who bring the problems they are working on.
+    Faculty, postdoctoral fellows, technical staff, and graduate students from across Harvard, in neuroscience, applied mathematics, and AI, joined by guests from industry who bring the problems they are working on.
   registrationHeading: Registration will ask for
   registration:
     - Your pillar or pillars
@@ -31,8 +29,7 @@ deliverables:
         gallery, and a living “open problems” list.
     - name: White paper
       text: >
-        A co-authored perspective on the open questions for each arrow of the
-        cycle, drafted by volunteer writing leads after the event.
+        A co-authored perspective on the open questions for each arrow of the cycle, drafted by volunteer writing leads after the event.
     - name: Ongoing community
       text: >
         A monthly trainee-led seminar or hack night, a shared communication
