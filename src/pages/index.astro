@@ -419,7 +419,9 @@ const nav = [
       <Brand name={titlePlain} />
       <div class="footer-meta">
         <p>{event.status}</p>
-        <a class="btn btn-sm btn-quiet" href={`${base}admin/`}>Admin log-in</a>
+        <a class="btn btn-sm btn-quiet" href={`${base}admin/`} target="_blank" rel="noopener">
+          Admin log-in <span class="visually-hidden">(opens in a new tab)</span>
+        </a>
       </div>
     </div>
   </footer>
