@@ -541,7 +541,8 @@ h3 {
 }
 @media (min-width: 56rem) {
   .idea-top {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    /* The question and the paragraph each take half the width. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
