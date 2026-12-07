@@ -26,7 +26,10 @@ clusters:
     name: Cycle breakouts
     mode: Discuss
     detail: Open space
-    summary: Open-space discussions along each pair of arrows in the cycle.
+    summary: >
+      The three fields form a cycle of influence: each feeds the next, and
+      every arrow also runs in reverse. These open-space discussions follow
+      the cycle's three pairs of arrows.
     points:
       - label: AI ⇄ Neuro
         text: >

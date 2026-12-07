@@ -12,7 +12,7 @@ All wording on the page lives in seven files in `src/content/`. You do not need 
 | --- | --- |
 | `event.yaml` | Title, subtitle, dates, venue, partnering institutes, the main button |
 | `idea.yaml` | The shared question, the three pillars, the goals |
-| `cycle.yaml` | The six arrows of the cycle of influence |
+| `cycle.yaml` | The cycle diagram in the opening section: its caption and the six arrows |
 | `format.yaml` | How the unconference works and the activity clusters |
 | `schedule.yaml` | The evening hangout and the two days |
 | `outcomes.yaml` | Who it is for, and what comes out of it |

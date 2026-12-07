@@ -26,7 +26,7 @@ The tables follow the page from top to bottom. "Field" is the word at the start 
 | Site name, next to the three-dot logo | [`event.yaml`](src/content/event.yaml) | `title` |
 | "Organizing Committee" link | [`committee.yaml`](src/content/committee.yaml) | `heading` |
 | Button on the right (wide screens only) | [`event.yaml`](src/content/event.yaml) | `interestForm` |
-| Idea, Cycle, Format, Schedule, Outcomes links | Not in a content file. See [What is not in these files](#what-is-not-in-these-files). | |
+| Idea, Format, Schedule, Outcomes links | Not in a content file. See [What is not in these files](#what-is-not-in-these-files). | |
 
 ### Opening section
 
@@ -53,14 +53,6 @@ The tables follow the page from top to bottom. "Field" is the word at the start 
 | Three cards: Neuroscience, Applied Mathematics, Artificial Intelligence | [`idea.yaml`](src/content/idea.yaml) | `pillars` → `name`, `tagline`, `topics` |
 | "What we are here to do" | [`idea.yaml`](src/content/idea.yaml) | `goalsHeading` |
 | Connect, Define, Build | [`idea.yaml`](src/content/idea.yaml) | `goals` |
-
-### A cycle of influence
-
-| On the page | File | Field |
-| --- | --- | --- |
-| Label, heading and line under it | [`cycle.yaml`](src/content/cycle.yaml) | `eyebrow`, `heading`, `lede` |
-| The six entries, such as "AI tools feed neuroscience" | [`cycle.yaml`](src/content/cycle.yaml) | `arrows` → `headline`, `text` |
-| Card titles and tags, such as "AI ⇄ Neuro" and "AI → Neuro" | Built automatically from each arrow's `from` and `to`, and the short names in [`idea.yaml`](src/content/idea.yaml) | |
 
 ### Format ("You set the agenda")
 
@@ -116,7 +108,7 @@ The tables follow the page from top to bottom. "Field" is the word at the start 
 
 These need a change to the page's code. Ask the site maintainer.
 
-- The Idea, Cycle, Format, Schedule and Outcomes links in the top ribbon, and the "See how it works" link ([`src/pages/index.astro`](src/pages/index.astro))
+- The Idea, Format, Schedule and Outcomes links in the top ribbon, and the "See how it works" link ([`src/pages/index.astro`](src/pages/index.astro))
 - Colors, fonts, spacing and layout ([`src/styles/global.css`](src/styles/global.css))
 - The order of the sections, or adding a new section
 - The shape of the two diagrams

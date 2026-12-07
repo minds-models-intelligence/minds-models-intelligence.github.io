@@ -65,12 +65,8 @@ const idea = page(
 const cycle = page(
   'cycle',
   z.object({
-    eyebrow: z.string(),
-    heading: z.string(),
     lede: z.string(),
-    arrows: z.array(
-      z.object({ from: pillarId, to: pillarId, headline: z.string(), text: z.string() }),
-    ),
+    arrows: z.array(z.object({ from: pillarId, to: pillarId, headline: z.string() })),
   }),
 );
 
