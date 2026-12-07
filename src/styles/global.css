@@ -540,9 +540,32 @@ h3 {
   align-items: end;
 }
 @media (min-width: 56rem) {
+  /* "The idea" label runs across the top; below it the question and the
+     paragraph each take half the width and start on the same line. */
   .idea-top {
-    /* The question and the paragraph each take half the width. */
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 1rem;
+    align-items: start;
+  }
+  .idea-top .section-head {
+    display: contents;
+  }
+  .idea-top .eyebrow {
+    grid-column: 1 / -1;
+  }
+  .idea-top .question {
+    grid-area: 2 / 1;
+  }
+  .idea-top .lede {
+    grid-area: 2 / 2;
+  }
+}
+/* From 1200px the content stops widening, so the layout is fixed: there the
+   looser line spacing makes the paragraph's first and last lines meet the top
+   of the question's first line and the baseline of its last. */
+@media (min-width: 75rem) {
+  .idea-top .lede {
+    line-height: 1.9;
   }
 }
 
