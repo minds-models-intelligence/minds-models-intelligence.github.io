@@ -82,6 +82,7 @@ const drawn = arrows.map((a) => ({
           aria-pressed="false"
           aria-label={`${a.tag}: ${a.headline}`}
           data-from={a.from}
+          data-to={a.to}
           data-tag={a.tag}
           data-headline={a.headline}
         >
@@ -104,38 +105,85 @@ const drawn = arrows.map((a) => ({
     }
   </svg>
 
-  <figcaption aria-live="polite">
+  <figcaption aria-live="off">
     <span class="tag" data-cycle-tag>The cycle</span>
     <span class="caption-text" data-cycle-text>{lede}</span>
   </figcaption>
 </figure>
 
 <script>
+  // The caption cycles on its own: the opening line, then each arrow in turn
+  // (around the loop one way, then back the other), 2 seconds each.
+  // It pauses while a visitor points at or focuses the diagram, for a few
+  // seconds after a tap, and while the diagram is off screen.
+  const STEP_MS = 2000;
+  const TAP_PAUSE_MS = 6000;
+  const ORDER = ['ai>neuro', 'neuro>math', 'math>ai', 'neuro>ai', 'math>neuro', 'ai>math'];
+
   document.querySelectorAll<HTMLElement>('[data-cycle]').forEach((root) => {
+    const caption = root.querySelector<HTMLElement>('figcaption');
     const tag = root.querySelector<HTMLElement>('[data-cycle-tag]');
     const text = root.querySelector<HTMLElement>('[data-cycle-text]');
-    const arrows = root.querySelectorAll<SVGGElement>('.arrow');
-    if (!tag || !text) return;
+    const arrows = [...root.querySelectorAll<SVGGElement>('.arrow')];
+    if (!caption || !tag || !text) return;
+    const lede = { tag: tag.textContent ?? '', text: text.textContent ?? '' };
+    const key = (a: SVGGElement) => `${a.dataset.from}>${a.dataset.to}`;
+    const steps = [null, ...ORDER.map((k) => arrows.find((a) => key(a) === k) ?? null).filter(Boolean)] as (SVGGElement | null)[];
 
-    function activate(arrow: SVGGElement) {
+    // null shows the opening line with no arrow picked.
+    function show(arrow: SVGGElement | null) {
       arrows.forEach((a) => {
         const on = a === arrow;
         a.classList.toggle('is-active', on);
         a.setAttribute('aria-pressed', String(on));
       });
-      root.dataset.active = arrow.dataset.from ?? '';
-      tag!.textContent = arrow.dataset.tag ?? '';
-      text!.textContent = arrow.dataset.headline ?? '';
+      if (arrow) root.dataset.active = arrow.dataset.from ?? '';
+      else delete root.dataset.active;
+      tag!.textContent = arrow ? (arrow.dataset.tag ?? '') : lede.tag;
+      text!.textContent = arrow ? (arrow.dataset.headline ?? '') : lede.text;
     }
 
+    let step = 0;
+    let hovering = false;
+    let focused = false;
+    let visible = true;
+    let pausedUntil = 0;
+
+    setInterval(() => {
+      if (hovering || focused || !visible || document.hidden || Date.now() < pausedUntil) return;
+      caption.setAttribute('aria-live', 'off');
+      step = (step + 1) % steps.length;
+      show(steps[step]);
+    }, STEP_MS);
+
+    // A visitor's own pick is announced, and the cycle carries on from it.
+    function pick(arrow: SVGGElement) {
+      caption!.setAttribute('aria-live', 'polite');
+      show(arrow);
+      step = Math.max(0, steps.indexOf(arrow));
+    }
+
+    root.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') hovering = true;
+    });
+    root.addEventListener('pointerleave', () => (hovering = false));
+    root.addEventListener('focusin', () => (focused = true));
+    root.addEventListener('focusout', () => (focused = false));
+    new IntersectionObserver(([entry]) => (visible = entry.isIntersecting)).observe(root);
+
     arrows.forEach((arrow) => {
-      arrow.addEventListener('pointerenter', () => activate(arrow));
-      arrow.addEventListener('focus', () => activate(arrow));
-      arrow.addEventListener('click', () => activate(arrow));
+      arrow.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse') pick(arrow);
+      });
+      arrow.addEventListener('focus', () => pick(arrow));
+      arrow.addEventListener('click', () => {
+        pick(arrow);
+        pausedUntil = Date.now() + TAP_PAUSE_MS;
+      });
       arrow.addEventListener('keydown', (event) => {
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault();
-          activate(arrow);
+          pick(arrow);
         }
       });
     });
@@ -146,6 +194,8 @@ const drawn = arrows.map((a) => ({
   .cycle {
     position: relative;
     isolation: isolate;
+    display: flex;
+    flex-direction: column;
     width: min(100%, 32rem);
     margin-inline: auto;
   }
@@ -162,8 +212,12 @@ const drawn = arrows.map((a) => ({
     filter: blur(24px);
     pointer-events: none;
   }
+  /* Fills the space above the caption, keeping its shape (the viewBox scales
+     to fit). Where the page limits the diagram's height, it shrinks to suit. */
   svg {
     display: block;
+    flex: 1 1 auto;
+    min-height: 0;
     width: 100%;
     height: auto;
     overflow: visible;
@@ -242,6 +296,7 @@ const drawn = arrows.map((a) => ({
     justify-items: center;
     align-content: start;
     gap: 0.35rem;
+    flex: none;
     min-height: 4.6rem;
     margin-top: 1rem;
     text-align: center;

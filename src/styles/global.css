@@ -335,24 +335,41 @@ h3 {
   overflow-x: clip; /* keeps the diagram's glow from widening the page on phones */
   padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(3rem, 7vw, 5.5rem);
 }
+/* Rows: title (full width) · text and diagram side by side · Who/When/Where
+   boxes · partners. On narrow screens everything stacks. */
 .hero .wrap {
+  container-type: inline-size; /* lets the title size itself to this width */
   display: grid;
-  gap: clamp(2rem, 5vw, 4rem);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 3rem) clamp(2rem, 5vw, 4rem);
+}
+.hero-title,
+.facts,
+.partners {
+  grid-column: 1 / -1;
 }
 @media (min-width: 60rem) {
   .hero .wrap {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+  /* The diagram adds no height of its own, so the row is exactly as tall as
+     the text beside it and the diagram scales to fit. */
+  .hero .cycle {
+    contain: size;
+    height: 100%;
   }
 }
 
 .hero h1 {
   font-family: var(--font-display);
   font-weight: 440;
-  font-size: clamp(3rem, 9.2vw, 6.25rem);
+  /* Always one line: sized from the available width (cqi). The font is
+     drawn wider at small sizes (about 9 times its size on a phone, 7 on a
+     wide screen), so 10.5% leaves room to spare at every width. */
+  font-size: min(10.5cqi, 6.25rem);
   line-height: 0.95;
   letter-spacing: -0.03em;
-  text-wrap: balance;
+  white-space: nowrap;
 }
 .hero h1 em {
   font-weight: 400;
@@ -361,7 +378,7 @@ h3 {
 .tricolor {
   display: flex;
   gap: 6px;
-  margin-block: 1.75rem 1.5rem;
+  margin-top: 1.75rem;
 }
 .tricolor i {
   width: 3.25rem;
@@ -392,25 +409,32 @@ h3 {
   margin-top: 2rem;
 }
 
-/* When, Where and Who run one below the other, so a long "Who" has room. */
+/* Who, When and Where: boxes stacked on phones; on wider screens three
+   equal boxes side by side whose labels, values and notes line up (subgrid). */
 .facts {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  margin-top: 2.75rem;
-  border-top: 1px solid var(--line);
+  gap: 0.75rem;
 }
 .facts > div {
   display: grid;
-  gap: 0.35rem 1.5rem;
-  padding-block: 1.15rem;
-  border-bottom: 1px solid var(--line);
+  align-content: start;
+  gap: 0.35rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
-.facts dt {
-  padding-top: 0.3rem;
-}
-@media (min-width: 34rem) {
+@media (min-width: 48rem) {
+  .facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto auto 1fr;
+    column-gap: 1rem;
+    row-gap: 0;
+  }
   .facts > div {
-    grid-template-columns: 5.5rem minmax(0, 1fr);
+    grid-row: span 3;
+    grid-template-rows: subgrid;
   }
 }
 .facts .value {
@@ -420,16 +444,13 @@ h3 {
   line-height: 1.2;
 }
 .facts .note {
-  display: block;
-  margin-top: 0.2rem;
   font-size: 0.875rem;
-  line-height: 1.4;
+  line-height: 1.45;
   color: var(--muted);
 }
 
 /* Partnering institutes: a strip across the bottom of the hero */
 .partners {
-  grid-column: 1 / -1;
   padding-top: 1.5rem;
   border-top: 1px solid var(--line);
 }

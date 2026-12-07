@@ -55,32 +55,32 @@ const nav = [
   <main id="main">
     <section class="hero">
       <div class="wrap">
-        <div class="hero-text">
+        <div class="hero-title">
           <h1 set:html={titleHtml} />
           <div class="tricolor" aria-hidden="true">
             <i class="neuro"></i><i class="math"></i><i class="ai"></i>
           </div>
+        </div>
+        <div class="hero-text">
           <p class="hero-subtitle">{event.subtitle}</p>
           <p class="hero-intro">{event.intro}</p>
           <div class="hero-actions">
             <InterestButton {...event.interestForm} />
             <a class="link-arrow" href="#format">See how it works ↓</a>
           </div>
-          <dl class="facts">
-            {
-              event.facts.map((fact) => (
-                <div>
-                  <dt class="eyebrow">{fact.label}</dt>
-                  <dd>
-                    <span class="value">{fact.value}</span>
-                    {fact.note && <span class="note">{fact.note}</span>}
-                  </dd>
-                </div>
-              ))
-            }
-          </dl>
         </div>
         <CycleDiagram pillars={idea.pillars} arrows={cycle.arrows} lede={cycle.lede} />
+        <dl class="facts">
+          {
+            event.facts.map((fact) => (
+              <div>
+                <dt class="eyebrow">{fact.label}</dt>
+                <dd class="value">{fact.value}</dd>
+                {fact.note && <dd class="note">{fact.note}</dd>}
+              </div>
+            ))
+          }
+        </dl>
         {
           event.partners && (
             <div class="partners">
