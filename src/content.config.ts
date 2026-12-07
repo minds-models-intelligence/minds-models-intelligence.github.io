@@ -36,7 +36,6 @@ const event = page(
       pendingLabel: z.string(),
     }),
     callToAction: z.object({ heading: z.string(), text: z.string() }),
-    status: z.string(),
   }),
 );
 

@@ -109,7 +109,7 @@ The tables follow the page from top to bottom. "Field" is the word at the start 
 | --- | --- | --- |
 | Heading and paragraph in the closing box | [`event.yaml`](src/content/event.yaml) | `callToAction` |
 | Button in the closing box | [`event.yaml`](src/content/event.yaml) | `interestForm` |
-| Small print at the very bottom | [`event.yaml`](src/content/event.yaml) | `status` |
+| Site name in the footer, and the name after © | [`event.yaml`](src/content/event.yaml) | `title` |
 | Browser tab title and the description search engines show | [`event.yaml`](src/content/event.yaml) | `title`, `subtitle`, `intro` |
 
 ### What is not in these files

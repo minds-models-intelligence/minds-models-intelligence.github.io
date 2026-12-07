@@ -10,7 +10,7 @@ All wording on the page lives in seven files in `src/content/`. You do not need 
 
 | File | What it controls |
 | --- | --- |
-| `event.yaml` | Title, subtitle, dates, venue, partnering institutes, the main button, footer note |
+| `event.yaml` | Title, subtitle, dates, venue, partnering institutes, the main button |
 | `idea.yaml` | The shared question, the three pillars, the goals |
 | `cycle.yaml` | The six arrows of the cycle of influence |
 | `format.yaml` | How the unconference works and the activity clusters |
