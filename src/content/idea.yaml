@@ -6,10 +6,7 @@ eyebrow: The idea
 heading: Three fields. One question.
 question: How do complex systems learn, represent, and act?
 text: >
-  Neuroscience, applied mathematics, and artificial intelligence increasingly
-  ask the same question, but they rarely meet in the same room. This
-  unconference puts them there, and lets the people in the room decide what
-  to talk about and what to build.
+  Neuroscience, applied mathematics, and artificial intelligence increasingly ask connected questions, but they rarely meet in the same room. This unconference brings together experts from the three fields, and lets the participants discuss common interests, share knowledge, forge new collaborations, and build new solutions.
 
 # The three pillars. Do not change the "id" values (neuro, math, ai):
 # the colors and the cycle diagram depend on them.
@@ -37,10 +34,10 @@ pillars:
     name: Artificial Intelligence
     tagline: Learning systems & agents
     topics:
-      - Machine learning
-      - Recurrent neural networks (RNNs)
-      - Large language models (LLMs) and interpretability
+      - Machine learning and deep learning
+      - Neural networks and representation learning
       - Reinforcement learning and agents
+      - Large language models (LLMs), AI agents, and interpretability
 
 goalsHeading: What we are here to do
 goals:
