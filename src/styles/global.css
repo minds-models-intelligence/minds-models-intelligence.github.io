@@ -912,42 +912,6 @@ a.person:hover .person-arrow {
   border: 1.5px dashed color-mix(in srgb, var(--ink) 35%, transparent);
 }
 
-/* Call to action */
-.cta {
-  padding-block: var(--section-space);
-  border-top: 1px solid var(--line);
-}
-.cta-box {
-  position: relative;
-  display: grid;
-  justify-items: start;
-  gap: 1rem;
-  padding: clamp(2rem, 6vw, 4rem);
-  background: var(--surface-2);
-  border-radius: calc(var(--radius) * 1.5);
-  overflow: hidden;
-}
-.cta-box::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 5px;
-  background: linear-gradient(
-    90deg,
-    var(--neuro) 0 33.33%,
-    var(--math) 33.33% 66.66%,
-    var(--ai) 66.66% 100%
-  );
-}
-.cta-box p {
-  max-width: 34rem;
-  color: var(--muted);
-  font-size: 1.125rem;
-}
-.cta-box .btn {
-  margin-top: 0.75rem;
-}
-
 /* Footer */
 .site-footer {
   padding-block: 2.5rem 3rem;

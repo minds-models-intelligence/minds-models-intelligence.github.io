@@ -35,7 +35,7 @@ The tables follow the page from top to bottom. "Field" is the word at the start 
 | Large title, "It's a *Complex* World" | [`event.yaml`](src/content/event.yaml) | `title` |
 | Line under the title, "A Harvard Unconference on…" | [`event.yaml`](src/content/event.yaml) | `subtitle` |
 | Short paragraph, "Two days, opened by…" | [`event.yaml`](src/content/event.yaml) | `intro` |
-| Main button, "Get updates" or "Interest form opening soon" | [`event.yaml`](src/content/event.yaml) | `interestForm` |
+| Main button, "Register" or "Registration opens soon" | [`event.yaml`](src/content/event.yaml) | `interestForm` |
 | When, Where, Who | [`event.yaml`](src/content/event.yaml) | `facts` |
 | "Confirmed partnering institutes" and the list | [`event.yaml`](src/content/event.yaml) | `partners` |
 | Labels in the circles: Neuro, Math, AI | [`idea.yaml`](src/content/idea.yaml) | `pillars` → `short` |
@@ -91,16 +91,15 @@ The tables follow the page from top to bottom. "Field" is the word at the start 
 | On the page | File | Field |
 | --- | --- | --- |
 | Label and heading | [`committee.yaml`](src/content/committee.yaml) | `eyebrow`, `heading` |
+| Line under the heading, "If you would like to join…" | [`committee.yaml`](src/content/committee.yaml) | `invite` |
 | Each person: name, school, link, photo | [`committee.yaml`](src/content/committee.yaml) | `members` → `name`, `affiliation`, `url`, `photo` |
 | The photo files themselves | [`src/assets/people/`](src/assets/people/) | |
 | Last dashed card, "You?" | [`committee.yaml`](src/content/committee.yaml) | `note` |
 
-### Closing box and footer
+### Footer
 
 | On the page | File | Field |
 | --- | --- | --- |
-| Heading and paragraph in the closing box | [`event.yaml`](src/content/event.yaml) | `callToAction` |
-| Button in the closing box | [`event.yaml`](src/content/event.yaml) | `interestForm` |
 | Site name in the footer, and the name after © | [`event.yaml`](src/content/event.yaml) | `title` |
 | Browser tab title and the description search engines show | [`event.yaml`](src/content/event.yaml) | `title`, `subtitle`, `intro` |
 
@@ -168,9 +167,9 @@ In [`event.yaml`](src/content/event.yaml), under `facts`, change `value` and `no
     note: Exact dates to be announced
 ```
 
-### Switch on the interest form button
+### Switch on the registration button
 
-In [`event.yaml`](src/content/event.yaml), paste the form's link between the quotes:
+In [`event.yaml`](src/content/event.yaml), paste the registration form's link between the quotes:
 
 ```yaml
 interestForm:

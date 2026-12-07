@@ -35,7 +35,6 @@ const event = page(
       label: z.string(),
       pendingLabel: z.string(),
     }),
-    callToAction: z.object({ heading: z.string(), text: z.string() }),
   }),
 );
 
@@ -142,6 +141,7 @@ const committee = page('committee', ({ image }) =>
   z.object({
     eyebrow: z.string(),
     heading: z.string(),
+    invite: z.string().optional(),
     members: z.array(
       z.object({
         name: z.string(),

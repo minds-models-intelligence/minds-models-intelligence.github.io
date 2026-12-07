@@ -20,7 +20,7 @@ All wording on the page lives in seven files in `src/content/`. You do not need 
 
 Each file starts with a short comment explaining its fields. Change the text after a colon and keep the indentation as it is.
 
-To switch on the main button, paste the interest form link into `interestForm.url` in `event.yaml`. While that field is empty, the page shows "Interest form opening soon" instead of a button.
+To switch on the main button, paste the registration form link into `interestForm.url` in `event.yaml`. The button then reads "Register". While that field is empty, the page shows "Registration opens soon" instead of a button.
 
 If an edit breaks a file's structure, the build stops and names the file and field, so a broken edit does not reach the published site.
 

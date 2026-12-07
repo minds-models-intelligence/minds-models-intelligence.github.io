@@ -292,6 +292,7 @@ const nav = [
         <div class="section-head">
           <p class="eyebrow">{committee.eyebrow}</p>
           <h2>{committee.heading}</h2>
+          {committee.invite && <p class="lede">{committee.invite}</p>}
         </div>
         <ul class="people">
           {
@@ -350,15 +351,6 @@ const nav = [
       </div>
     </section>
 
-    <section class="cta" id="updates">
-      <div class="wrap">
-        <div class="cta-box">
-          <h2>{event.callToAction.heading}</h2>
-          <p>{event.callToAction.text}</p>
-          <InterestButton {...event.interestForm} />
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">

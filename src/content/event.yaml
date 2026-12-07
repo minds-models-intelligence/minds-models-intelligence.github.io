@@ -51,16 +51,9 @@ partners:
       url: https://pinphd.hms.harvard.edu/
   note: More institutes joining
 
-# The main button. Paste the form link between the quotes of "url".
+# The main button. Paste the registration form link between the quotes of "url".
 # While "url" is empty, the site shows "pendingLabel" instead of a button.
 interestForm:
   url: ""
-  label: Get updates
-  pendingLabel: Interest form opening soon
-
-# Closing call to action near the bottom of the page.
-callToAction:
-  heading: Want to join?
-  text: >
-    If you would like to join the organizing committee, please email to any of the current organizers. Registration is not open yet. Leave your details and we will write to you
-    when dates, venue, and registration are confirmed.
+  label: Register
+  pendingLabel: Registration opens soon

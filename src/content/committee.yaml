@@ -12,6 +12,9 @@
 eyebrow: People
 heading: Organizing Committee
 
+# Line under the heading. Delete it to hide the line.
+invite: If you would like to join the organizing committee, please email any of the current organizers.
+
 members:
   - name: Yilun Du
     affiliation: SEAS
