@@ -120,6 +120,7 @@ These need a change to the page's code. Ask the site maintainer.
 - Colors, fonts, spacing and layout ([`src/styles/global.css`](src/styles/global.css))
 - The order of the sections, or adding a new section
 - The shape of the two diagrams
+- The "Admin log-in" button in the footer and its page ([`src/pages/admin.astro`](src/pages/admin.astro)). See [Admin log-in](README.md#admin-log-in) in the README for adding or removing admins.
 
 ---
 

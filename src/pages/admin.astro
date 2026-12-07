@@ -1,0 +1,207 @@
+---
+// The admin log-in page, reached from the "Admin log-in" button in the footer.
+// A correct email and password opens the site's text files on GitHub.
+//
+// Admins are managed with `npm run admin -- add | list | remove` (see scripts/admin.mjs).
+// Only salted hashes are stored, in src/data/admins.json.
+//
+// This is a convenience gate, not real security: the site is static and its
+// repository is public, so the check runs in the visitor's browser. Editing still
+// needs a GitHub account that has been invited to the repository.
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Brand from '../components/Brand.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import admins from '../data/admins.json';
+
+const event = (await getEntry('event', 'event'))!.data;
+const titlePlain = event.title.replace(/\*/g, '');
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+// Where a successful log-in goes: the folder that holds all the site's text.
+const destination =
+  'https://github.com/minds-models-intelligence/minds-models-intelligence.github.io/tree/main/src/content';
+
+// Only the salts and hashes reach the page, not the names.
+const check = JSON.stringify({
+  iterations: admins.iterations,
+  entries: admins.admins.map(({ salt, hash }) => ({ salt, hash })),
+});
+---
+
+<Base title={`Admin log-in · ${titlePlain}`} description="Log-in for the site's editors." noindex>
+  <header class="site-header">
+    <div class="wrap">
+      <Brand name={titlePlain} href={base} />
+      <div class="header-actions">
+        <ThemeToggle />
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="admin">
+    <div class="wrap">
+      <div class="admin-card">
+        <h1>Admin log-in</h1>
+        <p class="admin-lede">For the organizing committee. Log in to edit the site's text on GitHub.</p>
+
+        <form id="admin-form" data-check={check} data-destination={destination} novalidate>
+          <label for="admin-email">Email</label>
+          <input id="admin-email" name="email" type="email" autocomplete="username" required />
+
+          <label for="admin-password">Password</label>
+          <input
+            id="admin-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
+
+          <p class="admin-error" id="admin-error" role="alert" hidden></p>
+
+          <button class="btn btn-primary" type="submit">
+            Log in <span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <a class="admin-back" href={base}>← Back to the site</a>
+      </div>
+    </div>
+  </main>
+</Base>
+
+<script>
+  const form = document.getElementById('admin-form') as HTMLFormElement;
+  const error = document.getElementById('admin-error') as HTMLParagraphElement;
+  const button = form.querySelector('button') as HTMLButtonElement;
+  const { iterations, entries } = JSON.parse(form.dataset.check!) as {
+    iterations: number;
+    entries: { salt: string; hash: string }[];
+  };
+
+  const fromHex = (hex: string) => new Uint8Array(hex.match(/../g)!.map((b) => parseInt(b, 16)));
+  const toHex = (buf: ArrayBuffer) =>
+    [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+
+  // Must match hashLogin() in scripts/admin.mjs.
+  async function hashLogin(email: string, password: string, saltHex: string) {
+    const secret = new TextEncoder().encode(`${email.trim().toLowerCase()}\n${password}`);
+    const key = await crypto.subtle.importKey('raw', secret, 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits(
+      { name: 'PBKDF2', hash: 'SHA-256', salt: fromHex(saltHex), iterations },
+      key,
+      256,
+    );
+    return toHex(bits);
+  }
+
+  function showError(message: string) {
+    error.textContent = message;
+    error.hidden = false;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    error.hidden = true;
+    const email = (form.elements.namedItem('email') as HTMLInputElement).value;
+    const password = (form.elements.namedItem('password') as HTMLInputElement).value;
+    if (!email.trim() || !password) {
+      showError('Enter your email and password.');
+      return;
+    }
+
+    button.disabled = true;
+    button.firstChild!.textContent = 'Checking… ';
+    let ok = false;
+    for (const { salt, hash } of entries) {
+      if ((await hashLogin(email, password, salt)) === hash) {
+        ok = true;
+        break;
+      }
+    }
+
+    if (ok) {
+      window.location.href = form.dataset.destination!;
+      return;
+    }
+    button.disabled = false;
+    button.firstChild!.textContent = 'Log in ';
+    showError('That email and password do not match a registered admin.');
+  });
+</script>
+
+<style>
+  .header-actions {
+    margin-left: auto;
+  }
+  .admin {
+    padding-block: clamp(3rem, 10vw, 6rem);
+  }
+  .admin-card {
+    max-width: 26rem;
+    margin-inline: auto;
+    padding: clamp(1.5rem, 5vw, 2.25rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 560;
+    font-size: 1.75rem;
+    letter-spacing: -0.01em;
+  }
+  .admin-lede {
+    margin-top: 0.5rem;
+    color: var(--muted);
+  }
+  form {
+    display: grid;
+    gap: 0.4rem;
+    margin-top: 1.75rem;
+  }
+  label {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  input {
+    width: 100%;
+    min-height: 2.75rem;
+    margin-bottom: 0.75rem;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+  }
+  input:focus-visible {
+    outline: 2px solid var(--ai);
+    outline-offset: 1px;
+    border-color: transparent;
+  }
+  .admin-error {
+    margin-bottom: 0.75rem;
+    color: var(--neuro-ink);
+    font-size: 0.9375rem;
+  }
+  button {
+    justify-content: center;
+    cursor: pointer;
+  }
+  button:disabled {
+    opacity: 0.7;
+    cursor: progress;
+  }
+  .admin-back {
+    display: inline-block;
+    margin-top: 1.5rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+  .admin-back:hover {
+    color: var(--ink);
+  }
+</style>

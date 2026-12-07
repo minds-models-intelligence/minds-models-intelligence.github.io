@@ -1,0 +1,10 @@
+{
+  "iterations": 210000,
+  "admins": [
+    {
+      "name": "Souvik",
+      "salt": "769141ff09e4be2588887f65b6c57f2e",
+      "hash": "e26a6a14166436422e896571e98451db88aca22a70a580529e2f4e3003ebe9db"
+    }
+  ]
+}

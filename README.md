@@ -48,6 +48,30 @@ The site is then at http://localhost:4321. `npm run build` writes the finished s
 - `src/components/`: the cycle diagram, theme switch, and main button
 - `src/styles/global.css`: colors (light and dark), fonts, and layout
 - `src/content.config.ts`: the expected shape of each content file
+- `src/pages/admin.astro`: the admin log-in page
+- `src/data/admins.json` and `scripts/admin.mjs`: the registered admins and the tool that manages them
+
+## Admin log-in
+
+The "Admin log-in" button in the footer opens `/admin/`. A registered email and password there opens the `src/content/` folder on GitHub.
+
+Manage admins from this folder in a terminal. Each command asks its questions one at a time, and the password is not shown as you type it:
+
+```bash
+npm run admin -- add
+```
+
+```bash
+npm run admin -- list
+```
+
+```bash
+npm run admin -- remove
+```
+
+Then commit and push `src/data/admins.json`. The file holds only a name and a salted hash for each admin, never the email or password. To change a password, remove the admin and add them again.
+
+This is a convenience gate, not real security: the site is static and the repository is public, so anyone can still open the GitHub page directly. Editing still needs a GitHub account invited to the repository. Use passwords of 10 or more characters that are not used anywhere else.
 
 ## Light and dark mode
 

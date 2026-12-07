@@ -40,6 +40,9 @@ const pairs = (
   ),
 }));
 
+// The folder the site is served from ("/" locally, "/repo-name/" on GitHub Pages).
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
 const nav = [
   { href: '#idea', label: 'Idea' },
   { href: '#cycle', label: 'Cycle' },
@@ -414,7 +417,10 @@ const nav = [
   <footer class="site-footer">
     <div class="wrap">
       <Brand name={titlePlain} />
-      <p>{event.status}</p>
+      <div class="footer-meta">
+        <p>{event.status}</p>
+        <a class="btn btn-sm btn-quiet" href={`${base}admin/`}>Admin log-in</a>
+      </div>
     </div>
   </footer>
 </Base>
