@@ -14,7 +14,7 @@ blocks:
       - Mixer with food, and name tags color-coded by pillar
       - Cross-pillar speed-matching
       - "Idea board: post session proposals and dot-vote"
-      - Vibe-coding trios can form early
+      - Sprint trios can form early
       - Organizers build the Day 1 session grid overnight
 
   - when: Day 1
@@ -32,7 +32,7 @@ blocks:
     title: Build & commit
     items:
       - Recap and re-pitch of the most active threads
-      - Vibe-coding sprint, with a parallel breakout track for those not coding
+      - Prototyping sprint, with a parallel breakout track for those not coding
       - Lunch career panel
       - "Working sessions: pilot project pitches, white-paper outline, resource plans"
       - "Closing plenary: sprint demos, poster awards, team pitches, and commitments"

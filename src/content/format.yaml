@@ -45,7 +45,7 @@ clusters:
           interpretability of LLMs.
 
   - letter: B
-    name: Vibe-coding sprint
+    name: Prototyping sprint
     mode: Build
     detail: About 3 hours
     summary: >
